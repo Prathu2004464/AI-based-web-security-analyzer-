@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+motor
+groq
+python-dotenv
+websockets
+httpx
+python-multipart
+pydantic
+sqlmap
+

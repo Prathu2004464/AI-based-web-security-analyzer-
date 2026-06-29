@@ -1,0 +1,54 @@
+{
+  "scans": [
+    {
+      "scan_id": "test-123",
+      "target": "http://example.com",
+      "status": "complete",
+      "timestamp": "2023-10-25T12:00:00Z"
+    }
+  ],
+  "reports": [
+    {
+      "scan_id": "test-123",
+      "target": "http://example.com",
+      "timestamp": "2023-10-25T12:05:00Z",
+      "vulnerabilities": [
+        {
+          "title": "Open Port 22",
+          "severity": "Info",
+          "description": "Port 22 SSH is open.",
+          "recommendation": "Ensure strong SSH keys are used and disable password authentication.",
+          "source": "nmap"
+        },
+        {
+          "title": "Missing Security Headers",
+          "severity": "Medium",
+          "description": "X-Frame-Options is missing.",
+          "recommendation": "Add the X-Frame-Options header to your server response.",
+          "source": "nikto"
+        }
+      ],
+      "summary": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 1,
+        "Low": 0,
+        "Info": 1
+      }
+    }
+  ],
+  "chat_logs": [
+    {
+      "scan_id": "test-123",
+      "question": "What does a missing X-Frame-Options header mean?",
+      "answer": "It means your site might be vulnerable to Clickjacking attacks, where an attacker could frame your site to steal user clicks.",
+      "timestamp": "2023-10-25T12:06:00Z"
+    },
+    {
+      "scan_id": "test-123",
+      "question": "How do I fix the SSH issue?",
+      "answer": "To fix this, edit your sshd_config and set `PasswordAuthentication no`. Also ensure users are using key-based authentication.",
+      "timestamp": "2023-10-25T12:07:00Z"
+    }
+  ]
+}
